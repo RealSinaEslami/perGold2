@@ -1,0 +1,914 @@
+{
+  "schema_version": 1,
+  "strategies": [
+    {
+      "id": "sp2l",
+      "name": "SP2L",
+      "kind": "poursamadi",
+      "status": "inactive",
+      "reason_fa": "رابطهٔ P-Gap و نمونهٔ EMA60 تأیید شد. آستانهٔ اعتبار اسپایک، سطح، بافر و انتخاب قطعی بین انواع ورود و ریسک برای همهٔ حالت‌ها کامل نیست.",
+      "rules": [
+        {
+          "field": "market",
+          "classification": "explicit",
+          "description_fa": "کاربرد در XAUUSD در مقالهٔ رسمی مطرح شده است.",
+          "evidence_ids": [
+            "GOLD-01"
+          ],
+          "value": [
+            "XAUUSD"
+          ]
+        },
+        {
+          "field": "setup",
+          "classification": "explicit",
+          "description_fa": "وجود اسپایک و P-Gap شرط توصیف‌شده است.",
+          "evidence_ids": [
+            "SP-01"
+          ],
+          "value": {
+            "requires_price_gap": true
+          }
+        },
+        {
+          "field": "entry",
+          "classification": "explicit",
+          "description_fa": "پس از اصلاح، ورود هم‌جهت با اسپایک بررسی می‌شود.",
+          "evidence_ids": [
+            "SP-02"
+          ],
+          "value": {
+            "bullish_pullback": "tests_previous_low",
+            "bearish_pullback": "tests_previous_high",
+            "direction": "with_spike"
+          }
+        },
+        {
+          "field": "stop",
+          "classification": "explicit",
+          "description_fa": "مبدأ اسپایک مرجع استاپ است.",
+          "evidence_ids": [
+            "SP-03"
+          ],
+          "value": {
+            "reference": "spike_origin_candle"
+          }
+        },
+        {
+          "field": "target",
+          "classification": "explicit",
+          "description_fa": "هدف پیش‌فرض یک R است.",
+          "evidence_ids": [
+            "SP-04"
+          ],
+          "value": {
+            "default_r": 1
+          }
+        },
+        {
+          "field": "management",
+          "classification": "explicit",
+          "description_fa": "ورود تکمیلی اختیار‌ی در نیمهٔ فاصله تا استاپ.",
+          "evidence_ids": [
+            "SP-05"
+          ],
+          "value": {
+            "optional_add_fraction_to_stop": 0.5
+          }
+        },
+        {
+          "field": "session",
+          "classification": "explicit",
+          "description_fa": "نیویورک نمونهٔ شرایط ترجیحی است.",
+          "evidence_ids": [
+            "SP-06"
+          ],
+          "value": {
+            "preferred_example": "New York",
+            "required": false
+          }
+        },
+        {
+          "field": "entry",
+          "classification": "unknown",
+          "description_fa": "لحظه و نوع فعال شدن سفارش عددی نشده‌اند.",
+          "evidence_ids": [
+            "SP-U1"
+          ],
+          "value": null
+        },
+        {
+          "field": "invalidation",
+          "classification": "unknown",
+          "description_fa": "مهلت و شرایط قطعی حذف ستاپ معلوم نیست.",
+          "evidence_ids": [
+            "SP-U1"
+          ],
+          "value": null
+        },
+        {
+          "field": "exit",
+          "classification": "unknown",
+          "description_fa": "خروج زمانی و سایر خروج‌ها تأیید نشده‌اند.",
+          "evidence_ids": [
+            "SP-U2"
+          ],
+          "value": null
+        },
+        {
+          "field": "sizing",
+          "classification": "unknown",
+          "description_fa": "سهم حجم هر ورود معلوم نیست.",
+          "evidence_ids": [
+            "SP-U2"
+          ],
+          "value": null
+        },
+        {
+          "field": "risk",
+          "classification": "unknown",
+          "description_fa": "سقف ریسک مجموع معلوم نیست.",
+          "evidence_ids": [
+            "SP-U2"
+          ],
+          "value": null
+        },
+        {
+          "field": "timeframe",
+          "classification": "unknown",
+          "description_fa": "تایم‌فریم ثابت تأیید نشده است.",
+          "evidence_ids": [
+            "SP-U2"
+          ],
+          "value": null
+        },
+        {
+          "field": "indicator",
+          "classification": "unknown",
+          "description_fa": "الزام یا دورهٔ ثابت اندیکاتور تأیید نشده است.",
+          "evidence_ids": [
+            "SP-U2"
+          ],
+          "value": null
+        },
+        {
+          "field": "news",
+          "classification": "unknown",
+          "description_fa": "فیلتر خبر تأیید نشده است.",
+          "evidence_ids": [
+            "SP-U2"
+          ],
+          "value": null
+        },
+        {
+          "field": "setup",
+          "classification": "explicit",
+          "description_fa": "در مثال صعودی، سقف کندل مرجع با کف بعد از شکست هم‌پوشانی ندارد. دو ترتیب شکل‌گیری گپ مطرح شد.",
+          "evidence_ids": [
+            "SP-V01",
+            "SP-V02"
+          ],
+          "value": {
+            "direction": "bullish_example",
+            "gap": "reference_high_below_follow_through_low",
+            "orders": [
+              "gap_then_higher_lows",
+              "higher_lows_then_gap"
+            ]
+          }
+        },
+        {
+          "field": "entry",
+          "classification": "explicit",
+          "description_fa": "در مثال اصلاح از کف، ورود دستی یا Buy Limit پیش‌گذاشته‌شده نمایش داده شد.",
+          "evidence_ids": [
+            "SP-V03"
+          ],
+          "value": [
+            "manual",
+            "preplaced_buy_limit"
+          ]
+        },
+        {
+          "field": "invalidation",
+          "classification": "explicit",
+          "description_fa": "بازگشت به سطح ابطال، ستاپ مثال را بی‌اعتبار می‌کند.",
+          "evidence_ids": [
+            "SP-V04"
+          ],
+          "value": {
+            "reason": "setup_invalidation_level_reached"
+          }
+        },
+        {
+          "field": "indicator",
+          "classification": "explicit",
+          "description_fa": "EMA60 در مثال طلای یک‌دقیقه‌ای آمده است.",
+          "evidence_ids": [
+            "SP-V05"
+          ],
+          "value": {
+            "name": "EMA",
+            "period": 60,
+            "timeframe": "1m",
+            "scope": "shown_example"
+          }
+        },
+        {
+          "field": "management",
+          "classification": "explicit",
+          "description_fa": "TP1 یا TP2 در آموزش مطرح شد. ریسک برابر دو ورودی فقط یک نمونهٔ محاسباتی است.",
+          "evidence_ids": [
+            "SP-V06"
+          ],
+          "value": {
+            "target_options": [
+              "TP1",
+              "TP2"
+            ],
+            "equal_risk": "worked_example"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pro_btb",
+      "name": "Pro BTB",
+      "kind": "poursamadi",
+      "status": "inactive",
+      "reason_fa": "گزینه‌های ورود و حداقل هدف تأیید شدند. اعتبار شکست، تلرانس ناحیه، انتخاب شاخه و مدیریت ریسک به قاعدهٔ قطعی نیاز دارند.",
+      "rules": [
+        {
+          "field": "setup",
+          "classification": "explicit",
+          "description_fa": "شکست معتبر و بازگشت به سطح یا کلوز کندل شکست.",
+          "evidence_ids": [
+            "BTB-01"
+          ],
+          "value": {
+            "retest": [
+              "breakout_close",
+              "broken_level"
+            ]
+          }
+        },
+        {
+          "field": "entry",
+          "classification": "explicit",
+          "description_fa": "شش گزینهٔ صعودی به شکل توصیفی منتشر شده‌اند.",
+          "evidence_ids": [
+            "BTB-02"
+          ],
+          "value": [
+            "buy_limit_breakeven",
+            "buy_stop_or_manual_after_reversal_close",
+            "buy_market_after_reversal_close",
+            "buy_limit_broken_level",
+            "buy_stop_breakout_high",
+            "buy_market_with_candle_confirmation"
+          ]
+        },
+        {
+          "field": "stop",
+          "classification": "explicit",
+          "description_fa": "مرجع استاپ کندل شکست یا خود سطح است.",
+          "evidence_ids": [
+            "BTB-03"
+          ],
+          "value": {
+            "reference_options": [
+              "breakout_candle",
+              "broken_level"
+            ]
+          }
+        },
+        {
+          "field": "target",
+          "classification": "explicit",
+          "description_fa": "حداقل هدف دو R است.",
+          "evidence_ids": [
+            "BTB-04"
+          ],
+          "value": {
+            "min_r": 2
+          }
+        },
+        {
+          "field": "timeframe",
+          "classification": "explicit",
+          "description_fa": "همسویی تایم‌فریم بالاتر ترجیحی است.",
+          "evidence_ids": [
+            "BTB-05"
+          ],
+          "value": {
+            "higher_timeframe_alignment": "preferred"
+          }
+        },
+        {
+          "field": "entry",
+          "classification": "unknown",
+          "description_fa": "تعریف شکست معتبر و انتخاب قطعی ورودی معلوم نیست.",
+          "evidence_ids": [
+            "BTB-U1"
+          ],
+          "value": null
+        },
+        {
+          "field": "invalidation",
+          "classification": "unknown",
+          "description_fa": "بافر، تلرانس، مهلت و ابطال مشخص نیست.",
+          "evidence_ids": [
+            "BTB-U1"
+          ],
+          "value": null
+        },
+        {
+          "field": "exit",
+          "classification": "unknown",
+          "description_fa": "جزئیات اجرایی لازم در صفحه مشخص نشده‌اند.",
+          "evidence_ids": [
+            "BTB-U2"
+          ],
+          "value": null
+        },
+        {
+          "field": "sizing",
+          "classification": "unknown",
+          "description_fa": "جزئیات اجرایی لازم در صفحه مشخص نشده‌اند.",
+          "evidence_ids": [
+            "BTB-U2"
+          ],
+          "value": null
+        },
+        {
+          "field": "risk",
+          "classification": "unknown",
+          "description_fa": "جزئیات اجرایی لازم در صفحه مشخص نشده‌اند.",
+          "evidence_ids": [
+            "BTB-U2"
+          ],
+          "value": null
+        },
+        {
+          "field": "session",
+          "classification": "unknown",
+          "description_fa": "جزئیات اجرایی لازم در صفحه مشخص نشده‌اند.",
+          "evidence_ids": [
+            "BTB-U2"
+          ],
+          "value": null
+        },
+        {
+          "field": "indicator",
+          "classification": "unknown",
+          "description_fa": "جزئیات اجرایی لازم در صفحه مشخص نشده‌اند.",
+          "evidence_ids": [
+            "BTB-U2"
+          ],
+          "value": null
+        },
+        {
+          "field": "news",
+          "classification": "unknown",
+          "description_fa": "جزئیات اجرایی لازم در صفحه مشخص نشده‌اند.",
+          "evidence_ids": [
+            "BTB-U2"
+          ],
+          "value": null
+        },
+        {
+          "field": "entry",
+          "classification": "explicit",
+          "description_fa": "در شاخهٔ تأییدی، بسته‌شدن کندل برگشتی و شکست سقف یا تأیید نهایی کلوز بررسی می‌شوند.",
+          "evidence_ids": [
+            "BTB-V01",
+            "BTB-V03"
+          ],
+          "value": {
+            "branches": [
+              "reversal_candle_high_stop",
+              "close_confirmation_market",
+              "broken_level_retest_high_stop"
+            ]
+          }
+        },
+        {
+          "field": "target",
+          "classification": "explicit",
+          "description_fa": "حداقل دو R در گفتار و هدف بالاتر از دو در اسلاید نمونه.",
+          "evidence_ids": [
+            "BTB-V02"
+          ],
+          "value": {
+            "narration_min_r": 2,
+            "slide": "over_2_example"
+          }
+        }
+      ]
+    },
+    {
+      "id": "micromap",
+      "name": "MicroMAP",
+      "kind": "poursamadi",
+      "status": "inactive",
+      "reason_fa": "دنبالهٔ تلاش‌ها و نمونهٔ طلا تأیید شد. آستانه‌های اسپایک و میکروکانال، هدف و محدودیت ریسک برای همهٔ شاخه‌ها کامل نیست.",
+      "rules": [
+        {
+          "field": "setup",
+          "classification": "explicit",
+          "description_fa": "بعد از اسپایک، میکروکانال خلاف جهت شکل می‌گیرد.",
+          "evidence_ids": [
+            "MM-01"
+          ],
+          "value": {
+            "phase": "countertrend_microchannel"
+          }
+        },
+        {
+          "field": "entry",
+          "classification": "explicit",
+          "description_fa": "در حالت صعودی H1 و پس از استاپ، سقف کندل جدید مرجع ورود است.",
+          "evidence_ids": [
+            "MM-02"
+          ],
+          "value": {
+            "attempts": 3,
+            "retry_after": "stop_and_new_candle"
+          }
+        },
+        {
+          "field": "stop",
+          "classification": "explicit",
+          "description_fa": "مرجع استاپ به مرحلهٔ ورود بستگی دارد.",
+          "evidence_ids": [
+            "MM-03"
+          ],
+          "value": [
+            "last_microchannel_low",
+            "new_low",
+            "reference_candle_low"
+          ]
+        },
+        {
+          "field": "invalidation",
+          "classification": "explicit",
+          "description_fa": "سه استاپ متوالی ستاپ را باطل می‌کند.",
+          "evidence_ids": [
+            "MM-04"
+          ],
+          "value": {
+            "consecutive_stops": 3
+          }
+        },
+        {
+          "field": "management",
+          "classification": "explicit",
+          "description_fa": "اینسایدبار، H2 و H3 گزینه‌های ورودی‌اند.",
+          "evidence_ids": [
+            "MM-05"
+          ],
+          "value": [
+            "inside_bar",
+            "h2_confirmation",
+            "h3_confirmation"
+          ]
+        },
+        {
+          "field": "indicator",
+          "classification": "explicit",
+          "description_fa": "اندیکاتور الزامی اعلام نشده است.",
+          "evidence_ids": [
+            "MM-06"
+          ],
+          "value": {
+            "required": false
+          }
+        },
+        {
+          "field": "timeframe",
+          "classification": "explicit",
+          "description_fa": "تا ۳۰ دقیقه ترجیحی اعلام شده است.",
+          "evidence_ids": [
+            "MM-06"
+          ],
+          "value": {
+            "preferred_up_to_minutes": 30
+          }
+        },
+        {
+          "field": "entry",
+          "classification": "inferred",
+          "description_fa": "قرینهٔ نزولی تمام مراحل در متن رسمی کامل نیست.",
+          "evidence_ids": [
+            "MM-I1"
+          ],
+          "value": {
+            "idea": "mirror_bullish_examples"
+          }
+        },
+        {
+          "field": "entry",
+          "classification": "unknown",
+          "description_fa": "حدود کمی اسپایک، میکروکانال و مهلت هر مرحله معلوم نیست.",
+          "evidence_ids": [
+            "MM-U1"
+          ],
+          "value": null
+        },
+        {
+          "field": "target",
+          "classification": "unknown",
+          "description_fa": "جزئیات اجرایی لازم در صفحه مشخص نشده‌اند.",
+          "evidence_ids": [
+            "MM-U2"
+          ],
+          "value": null
+        },
+        {
+          "field": "exit",
+          "classification": "unknown",
+          "description_fa": "جزئیات اجرایی لازم در صفحه مشخص نشده‌اند.",
+          "evidence_ids": [
+            "MM-U2"
+          ],
+          "value": null
+        },
+        {
+          "field": "sizing",
+          "classification": "unknown",
+          "description_fa": "جزئیات اجرایی لازم در صفحه مشخص نشده‌اند.",
+          "evidence_ids": [
+            "MM-U2"
+          ],
+          "value": null
+        },
+        {
+          "field": "risk",
+          "classification": "unknown",
+          "description_fa": "جزئیات اجرایی لازم در صفحه مشخص نشده‌اند.",
+          "evidence_ids": [
+            "MM-U2"
+          ],
+          "value": null
+        },
+        {
+          "field": "session",
+          "classification": "unknown",
+          "description_fa": "جزئیات اجرایی لازم در صفحه مشخص نشده‌اند.",
+          "evidence_ids": [
+            "MM-U2"
+          ],
+          "value": null
+        },
+        {
+          "field": "news",
+          "classification": "unknown",
+          "description_fa": "جزئیات اجرایی لازم در صفحه مشخص نشده‌اند.",
+          "evidence_ids": [
+            "MM-U2"
+          ],
+          "value": null
+        },
+        {
+          "field": "entry",
+          "classification": "explicit",
+          "description_fa": "در مسیر صعودی گزینهٔ پیگیری سقف‌های در حال نزول پس از بسته‌شدن کندل و انتظار برای ورود دوم یا سوم آمده است.",
+          "evidence_ids": [
+            "MM-V01",
+            "MM-V02"
+          ],
+          "value": {
+            "reprice_after_close": true,
+            "wait_for_later_attempt_is_optional": true,
+            "single_inside_bar_variant": true
+          }
+        },
+        {
+          "field": "market",
+          "classification": "explicit",
+          "description_fa": "مقایسهٔ ورود MicroMAP و SP2L در نمونهٔ طلا.",
+          "evidence_ids": [
+            "MM-V03"
+          ],
+          "value": {
+            "example_instrument": "XAUUSD"
+          }
+        },
+        {
+          "field": "risk",
+          "classification": "explicit",
+          "description_fa": "در مثال داوجونز برای استاپ فشرده حاشیهٔ اسپرد مطرح شد.",
+          "evidence_ids": [
+            "MM-V04"
+          ],
+          "value": {
+            "spread_buffer": "example_size_unspecified"
+          }
+        }
+      ]
+    },
+    {
+      "id": "time_analysis",
+      "name": "تحلیل زمانی",
+      "kind": "poursamadi",
+      "status": "inactive",
+      "reason_fa": "پنجره‌ها و اولویت‌بندی زمان قابل اجرا هستند. تشخیص سطح و تریگر قیمت به ستاپ و پروتکل ریسک مجزا وابسته است.",
+      "rules": [
+        {
+          "field": "session",
+          "classification": "explicit",
+          "description_fa": "نقشهٔ ۱۱ پنجره به وقت بروکر منتشر شده است.",
+          "evidence_ids": [
+            "TIME-01"
+          ],
+          "value": {
+            "map": "gold_windows.json"
+          }
+        },
+        {
+          "field": "session",
+          "classification": "explicit",
+          "description_fa": "اختلاف ساعت فصلی و جابه‌جایی نیویورک بیان شده است.",
+          "evidence_ids": [
+            "TIME-02"
+          ],
+          "value": {
+            "summer_offset_hours": 3,
+            "winter_offset_hours": 2,
+            "new_york_early_minutes": 60
+          }
+        },
+        {
+          "field": "setup",
+          "classification": "explicit",
+          "description_fa": "ترکیب زمان، سطح، و رفتار قیمت، چارچوب اولویت‌بندی است.",
+          "evidence_ids": [
+            "TIME-03"
+          ],
+          "value": [
+            "time",
+            "level",
+            "price_action"
+          ]
+        },
+        {
+          "field": "management",
+          "classification": "explicit",
+          "description_fa": "مثال بستن نصف معامله در R2 یا R3.",
+          "evidence_ids": [
+            "TIME-04"
+          ],
+          "value": {
+            "example_fraction": 0.5,
+            "example_r": [
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "field": "indicator",
+          "classification": "explicit",
+          "description_fa": "Session Windows Pro برای نمایش نقشه معرفی شده است.",
+          "evidence_ids": [
+            "TIME-05"
+          ],
+          "value": {
+            "name": "Session Windows Pro"
+          }
+        },
+        {
+          "field": "session",
+          "classification": "inferred",
+          "description_fa": "برای تبدیل جدول، ساعت سرور با یک منطقهٔ زمانی مشخص مدل شده است.",
+          "evidence_ids": [
+            "TIME-I1"
+          ],
+          "value": {
+            "broker_zone_model": "Europe/Athens"
+          }
+        },
+        {
+          "field": "entry",
+          "classification": "unknown",
+          "description_fa": "قاعده یا آستانهٔ قطعی در شواهد فعلی مشخص نیست.",
+          "evidence_ids": [
+            "TIME-U1"
+          ],
+          "value": null
+        },
+        {
+          "field": "exit",
+          "classification": "unknown",
+          "description_fa": "قاعده یا آستانهٔ قطعی در شواهد فعلی مشخص نیست.",
+          "evidence_ids": [
+            "TIME-U1"
+          ],
+          "value": null
+        },
+        {
+          "field": "stop",
+          "classification": "unknown",
+          "description_fa": "قاعده یا آستانهٔ قطعی در شواهد فعلی مشخص نیست.",
+          "evidence_ids": [
+            "TIME-U1"
+          ],
+          "value": null
+        },
+        {
+          "field": "target",
+          "classification": "unknown",
+          "description_fa": "قاعده یا آستانهٔ قطعی در شواهد فعلی مشخص نیست.",
+          "evidence_ids": [
+            "TIME-U1"
+          ],
+          "value": null
+        },
+        {
+          "field": "invalidation",
+          "classification": "unknown",
+          "description_fa": "قاعده یا آستانهٔ قطعی در شواهد فعلی مشخص نیست.",
+          "evidence_ids": [
+            "TIME-U1"
+          ],
+          "value": null
+        },
+        {
+          "field": "sizing",
+          "classification": "unknown",
+          "description_fa": "قاعده یا آستانهٔ قطعی در شواهد فعلی مشخص نیست.",
+          "evidence_ids": [
+            "TIME-U1"
+          ],
+          "value": null
+        },
+        {
+          "field": "risk",
+          "classification": "unknown",
+          "description_fa": "قاعده یا آستانهٔ قطعی در شواهد فعلی مشخص نیست.",
+          "evidence_ids": [
+            "TIME-U1"
+          ],
+          "value": null
+        },
+        {
+          "field": "news",
+          "classification": "unknown",
+          "description_fa": "قاعده یا آستانهٔ قطعی در شواهد فعلی مشخص نیست.",
+          "evidence_ids": [
+            "TIME-U1"
+          ],
+          "value": null
+        },
+        {
+          "field": "session",
+          "classification": "explicit",
+          "description_fa": "جدول ویدیویی با ساعت نمونهٔ بروکر در تابستان.",
+          "evidence_ids": [
+            "TIME-V01"
+          ],
+          "value": {
+            "video_broker_utc_offset_hours": 3
+          }
+        },
+        {
+          "field": "setup",
+          "classification": "explicit",
+          "description_fa": "رتبهٔ ستاپ با ورودی‌های صریح زمان، سطح و تریگر قیمت تعیین می‌شود.",
+          "evidence_ids": [
+            "TIME-V03"
+          ],
+          "value": {
+            "1": [
+              "time",
+              "level",
+              "trigger"
+            ],
+            "2": [
+              "time",
+              "trigger"
+            ],
+            "3": [
+              "level",
+              "trigger"
+            ],
+            "4": [
+              "trigger"
+            ],
+            "without_trigger": null
+          }
+        },
+        {
+          "field": "market",
+          "classification": "explicit",
+          "description_fa": "نمونهٔ لایو با نمودار یک‌دقیقه‌ای طلا وجود دارد.",
+          "evidence_ids": [
+            "TIME-V02"
+          ],
+          "value": {
+            "instrument": "XAUUSD",
+            "timeframe": "1m"
+          }
+        },
+        {
+          "field": "management",
+          "classification": "explicit",
+          "description_fa": "خروج در R1 در نمونهٔ زندهٔ خبری مطرح شد.",
+          "evidence_ids": [
+            "TIME-V04"
+          ],
+          "value": {
+            "example_r": 1,
+            "scope": "situational_management"
+          }
+        }
+      ]
+    },
+    {
+      "id": "synthetic_crossover",
+      "name": "Synthetic SMA crossover",
+      "kind": "synthetic/test-only",
+      "status": "active",
+      "rules": [
+        {
+          "field": "setup",
+          "classification": "synthetic",
+          "description_fa": "پنجره‌های کامل SMA سریع و کند",
+          "evidence_ids": [
+            "DEMO-01"
+          ],
+          "value": null
+        },
+        {
+          "field": "entry",
+          "classification": "synthetic",
+          "description_fa": "تقاطع سریع از پایین به بالا",
+          "evidence_ids": [
+            "DEMO-01"
+          ],
+          "value": null
+        },
+        {
+          "field": "exit",
+          "classification": "synthetic",
+          "description_fa": "تقاطع معکوس یا استاپ یا تارگت",
+          "evidence_ids": [
+            "DEMO-01"
+          ],
+          "value": null
+        },
+        {
+          "field": "stop",
+          "classification": "synthetic",
+          "description_fa": "۱٫۵ درصد از قیمت ورود",
+          "evidence_ids": [
+            "DEMO-01"
+          ],
+          "value": null
+        },
+        {
+          "field": "target",
+          "classification": "synthetic",
+          "description_fa": "۱٫۶ برابر فاصلهٔ استاپ",
+          "evidence_ids": [
+            "DEMO-01"
+          ],
+          "value": null
+        },
+        {
+          "field": "invalidation",
+          "classification": "synthetic",
+          "description_fa": "گپ یا انقضای سیگنال",
+          "evidence_ids": [
+            "DEMO-01"
+          ],
+          "value": null
+        },
+        {
+          "field": "sizing",
+          "classification": "synthetic",
+          "description_fa": "اندازه از بودجهٔ ریسک و محدودیت اسمی تنظیمات",
+          "evidence_ids": [
+            "DEMO-01"
+          ],
+          "value": null
+        },
+        {
+          "field": "risk",
+          "classification": "synthetic",
+          "description_fa": "پیکربندی ساختگی نمونه",
+          "evidence_ids": [
+            "DEMO-01"
+          ],
+          "value": null
+        }
+      ],
+      "parameters": {
+        "fast": 2,
+        "slow": 4,
+        "stop_fraction": "0.015",
+        "reward_multiple": "1.6"
+      }
+    }
+  ]
+}

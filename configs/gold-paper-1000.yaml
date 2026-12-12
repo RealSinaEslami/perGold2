@@ -1,0 +1,29 @@
+instrument:
+  market: linear
+  symbol: GOLDUSDT
+  interval: 1m
+  price_basis: mark
+strategy_id: synthetic_crossover
+research_manifest: ../research/manifest.json
+output_dir: ../runs
+min_bars: 24
+annual_periods: 525600
+risk:
+  initial_balance: "1000"
+  risk_fraction: "0.01"
+  price_step: "0.01"
+  quantity_step: "0.01"
+  min_quantity: "0.01"
+  max_quantity: "1400"
+  min_notional: "5"
+  maker_fee: "0.0002"
+  taker_fee: "0.0006"
+  spread_bps: "2"
+  slippage_bps: "1"
+  leverage: "1"
+  leverage_cap: "500"
+  maintenance_margin_rate: "0.001"
+funding:
+  mode: required
+  interval_minutes: 240
+

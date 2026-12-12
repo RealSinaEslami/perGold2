@@ -1,0 +1,20 @@
+instrument:
+  market: spot
+  symbol: DEMO_USDT
+  interval: 1m
+  price_basis: last
+strategy_id: synthetic_crossover
+research_manifest: research/manifest.json
+candles: tests/fixtures/synthetic_1m.csv
+output_dir: runs
+min_bars: 24
+annual_periods: 525600
+risk:
+  initial_balance: "1000"
+  risk_fraction: "0.01"
+  price_step: "0.01"
+  quantity_step: "0.001"
+  maker_fee: "0.0002"
+  taker_fee: "0.0006"
+  spread_bps: "2"
+  slippage_bps: "1"

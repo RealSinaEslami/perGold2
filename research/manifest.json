@@ -1,0 +1,333 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-12",
+  "strategy_specs": "strategy_specs.json",
+  "evidence_ledger": "evidence.csv",
+  "sources": [
+    {
+      "id": "request_research",
+      "title": "POURSAMADI_GOLD_STRATEGY.md",
+      "kind": "document",
+      "status": "reviewed_text",
+      "local_path": "../docs/POURSAMADI_GOLD_STRATEGY.md",
+      "sha256": "8f25db4b93e19418844114eb68640d443d3ec4f8d8d08940ef901e642c70e971"
+    },
+    {
+      "id": "request_coding",
+      "title": "CODING_PROMPT.md",
+      "kind": "document",
+      "status": "reviewed_text",
+      "local_path": "../docs/CODING_PROMPT.md",
+      "sha256": "f9f12c068152b9b5c3e9b08cff747d2493fb57ea95dae96822dd4059664a2e26"
+    },
+    {
+      "id": "official_home",
+      "title": "وب‌سایت محمدعلی پورصمدی",
+      "kind": "page",
+      "status": "reviewed_text",
+      "url": "https://poursamadi.com/"
+    },
+    {
+      "id": "announcements",
+      "title": "اعلامیه‌ها و اطلاعیه‌های پورصمدی",
+      "kind": "page",
+      "status": "reviewed_text",
+      "url": "https://poursamadi.com/announcements/"
+    },
+    {
+      "id": "background_wmt",
+      "title": "مرجع تکمیلی WeMasterTrade در سند اولیه",
+      "kind": "page",
+      "status": "unreachable",
+      "url": "https://wemastertrade-mena.com/ir/poursamadi-forex/",
+      "note_fa": "صفحه در جست‌وجوی وب باز نشد. هیچ قاعده‌ای به آن مستند نشده است."
+    },
+    {
+      "id": "youtube_channel",
+      "title": "کانال رسمی یوتیوب",
+      "kind": "page",
+      "status": "listed",
+      "url": "https://www.youtube.com/@MohammadAliPoursamadi",
+      "note_fa": "اصالت پیوند با وب‌سایت پورصمدی تأیید شد. چهار صفحهٔ ویدئو و پنل متن آن‌ها پس از اتصال VPN باز شدند."
+    },
+    {
+      "id": "sp2l_page",
+      "title": "صفحهٔ رسمی SP2L",
+      "kind": "page",
+      "status": "reviewed_text",
+      "url": "https://poursamadi.com/sp2l-strategy/"
+    },
+    {
+      "id": "pro_btb_page",
+      "title": "صفحهٔ رسمی Pro BTB",
+      "kind": "page",
+      "status": "reviewed_text",
+      "url": "https://poursamadi.com/pro-btb-strategy/"
+    },
+    {
+      "id": "micromap_page",
+      "title": "صفحهٔ رسمی MicroMAP",
+      "kind": "page",
+      "status": "reviewed_text",
+      "url": "https://poursamadi.com/micromap/"
+    },
+    {
+      "id": "time_page",
+      "title": "صفحهٔ رسمی تحلیل زمانی",
+      "kind": "page",
+      "status": "reviewed_text",
+      "url": "https://poursamadi.com/time-analysis-strategy/"
+    },
+    {
+      "id": "gold_article",
+      "title": "مقالهٔ رسمی دربارهٔ SP2L برای XAUUSD",
+      "kind": "page",
+      "status": "reviewed_text",
+      "url": "https://poursamadi.com/blog/best-gold-trading-strategy-forex-poursamadi/"
+    },
+    {
+      "id": "licensed_course",
+      "title": "سرفصل و شرایط دسترسی دورهٔ جامع",
+      "kind": "page",
+      "status": "reviewed_text",
+      "url": "https://poursamadi.com/trading_course/"
+    },
+    {
+      "id": "close_page",
+      "title": "صفحهٔ رسمی هایلایت Close Strategy",
+      "kind": "page",
+      "status": "reviewed_text",
+      "url": "https://poursamadi.com/stories/close-strategy/"
+    },
+    {
+      "id": "sp2l_video",
+      "title": "استراتژی معاملاتی اس پی توو ال SP2L Strategy",
+      "kind": "video",
+      "status": "reviewed_media",
+      "url": "https://www.youtube.com/watch?v=7HEC5mO3d3U",
+      "video_id": "7HEC5mO3d3U",
+      "note_fa": "متن فارسی در پنل یوتیوب و نمونه‌های فریم بررسی شد. خروجی جداگانهٔ fa-IR نیز در پوشهٔ media ثبت شد.",
+      "published_on": "2025-05-16",
+      "duration_seconds": 4155.681,
+      "captions_language": "fa",
+      "captions_cues": 507
+    },
+    {
+      "id": "pro_btb_video",
+      "title": "PRO BTB Strategy آموزش استراتژی پرو بی تی بی",
+      "kind": "video",
+      "status": "reviewed_media",
+      "url": "https://www.youtube.com/watch?v=NDk94Ob8sEo",
+      "video_id": "NDk94Ob8sEo",
+      "note_fa": "متن فارسی در پنل یوتیوب و اسلاید سفارش و نسبت هدف بررسی شد.",
+      "published_on": "2025-08-16",
+      "duration_seconds": 4839.533333333334,
+      "captions_language": "fa",
+      "captions_cues": 590
+    },
+    {
+      "id": "micromap_video",
+      "title": "آموزش کامل استراتژی معاملاتی میکرومپ | MicroMap Strategy",
+      "kind": "video",
+      "status": "reviewed_media",
+      "url": "https://www.youtube.com/watch?v=Dw4DhxHqKLE",
+      "video_id": "Dw4DhxHqKLE",
+      "note_fa": "متن فارسی در پنل یوتیوب و فریم نمونهٔ طلا بررسی شد.",
+      "published_on": "2025-11-30",
+      "duration_seconds": 4036.861,
+      "captions_language": "fa",
+      "captions_cues": 491
+    },
+    {
+      "id": "time_video",
+      "title": "آموزش کامل استراتژی زمانی | Time Strategy",
+      "kind": "video",
+      "status": "reviewed_media",
+      "url": "https://www.youtube.com/watch?v=YKKdoH6QoG8",
+      "video_id": "YKKdoH6QoG8",
+      "chapters": [
+        {
+          "time_seconds": 0,
+          "title_fa": "مقدمه"
+        },
+        {
+          "time_seconds": 184,
+          "title_fa": "مقایسهٔ دو معامله‌گر"
+        },
+        {
+          "time_seconds": 296,
+          "title_fa": "افق معاملاتی"
+        },
+        {
+          "time_seconds": 558,
+          "title_fa": "بازیگران سشن‌ها"
+        },
+        {
+          "time_seconds": 602,
+          "title_fa": "تأیید حجم و اندیکاتور"
+        },
+        {
+          "time_seconds": 747,
+          "title_fa": "سطوح افقی"
+        },
+        {
+          "time_seconds": 820,
+          "title_fa": "مپ هفتگی و سطوح روز"
+        },
+        {
+          "time_seconds": 866,
+          "title_fa": "سطوح شخصی داوجونز"
+        },
+        {
+          "time_seconds": 882,
+          "title_fa": "تایم‌پوینت‌ها و پنجره‌ها"
+        },
+        {
+          "time_seconds": 1032,
+          "title_fa": "ثبات ستاپ"
+        },
+        {
+          "time_seconds": 1241,
+          "title_fa": "کشف ساعت‌های مهم"
+        },
+        {
+          "time_seconds": 1360,
+          "title_fa": "پنجره‌های طلا، داوجونز و یورودلار"
+        },
+        {
+          "time_seconds": 1498,
+          "title_fa": "لایو ترید اول"
+        },
+        {
+          "time_seconds": 2225,
+          "title_fa": "تغییر نمودار به طلا"
+        },
+        {
+          "time_seconds": 3872,
+          "title_fa": "اولویت‌بندی سیگنال"
+        },
+        {
+          "time_seconds": 4025,
+          "title_fa": "طراحی سیستم شخصی"
+        },
+        {
+          "time_seconds": 4192,
+          "title_fa": "مسیر آماتور تا حرفه‌ای"
+        },
+        {
+          "time_seconds": 4504,
+          "title_fa": "معرفی Session Windows Pro"
+        },
+        {
+          "time_seconds": 4655,
+          "title_fa": "تمرین روی چارت"
+        },
+        {
+          "time_seconds": 4940,
+          "title_fa": "ستاپ اگزاسچن گپ"
+        },
+        {
+          "time_seconds": 5284,
+          "title_fa": "لایو ترید دوم"
+        },
+        {
+          "time_seconds": 5544,
+          "title_fa": "زمان، سطح و رفتار"
+        },
+        {
+          "time_seconds": 5793,
+          "title_fa": "جمع‌بندی"
+        }
+      ],
+      "note_fa": "متن انگلیسی پنل Transcript، اسلاید پنجره‌های طلا و نمونهٔ نموداری بررسی شد. گزینهٔ زیرنویس فارسی در پخش‌کننده موجود بود.",
+      "published_on": "2026-08-16",
+      "duration_seconds": 5818.661,
+      "captions_language": "en",
+      "captions_cues": 746
+    },
+    {
+      "id": "close_video",
+      "title": "Close Strategy",
+      "kind": "video",
+      "status": "reviewed_media",
+      "url": "https://dl.poursamadi.com/highlights/close%20stratagy.MP4",
+      "duration_seconds": 1227.433333,
+      "audio_available": true,
+      "note_fa": "۲۸ فریم در نمای کلی استخراج شد. دو برش از مثال‌های طلا و یک برش داوجونز با Video Understanding بازبینی شد. فایل ۱۹۲ قطعهٔ ASR اولیه کیفیت نامنظم دارد.",
+      "local_path": "../media/close-strategy.mp4",
+      "sha256": "f085f23aeb0df6d942e2ca5e3e083909092ee36668492b8b13dd20c084600db7"
+    },
+    {
+      "id": "opening_video",
+      "title": "Opening",
+      "kind": "video",
+      "status": "listed",
+      "url": "https://poursamadi.com/stories/opening/",
+      "note_fa": "هایلایت رسمی مرتبط با آغاز سشن. صفحه برای XAUUSD نمونهٔ مشخص نام نبرد."
+    },
+    {
+      "id": "timing_highlight",
+      "title": "Timing",
+      "kind": "video",
+      "status": "listed",
+      "url": "https://poursamadi.com/stories/timing/",
+      "note_fa": "هایلایت رسمی دربارهٔ زمان و شیفت حساب‌ها. این مورد با ویدیوی اصلی تحلیل زمانی یکی نیست."
+    },
+    {
+      "id": "course_metals",
+      "title": "درس ۵۳ فلزات گران‌بها",
+      "kind": "course_lesson",
+      "status": "licensed",
+      "url": "https://poursamadi.com/trading_course/#syllabus-main",
+      "duration_seconds": 1260,
+      "duration_is_approximate": true,
+      "note_fa": "مدت دقیقه‌ای از سرفصل رسمی است. دسترسی رسانه از طریق لایسنس SpotPlayer است."
+    },
+    {
+      "id": "course_gold_entries",
+      "title": "جلسهٔ ۱۴ هفتگی، نقاط ورود ۶ تا ۱۰ جولای روی طلا",
+      "kind": "course_lesson",
+      "status": "licensed",
+      "url": "https://poursamadi.com/trading_course/#syllabus-weekly",
+      "duration_seconds": 1800,
+      "duration_is_approximate": true,
+      "note_fa": "مدت دقیقه‌ای از سرفصل رسمی است. دسترسی رسانه از طریق لایسنس SpotPlayer است."
+    },
+    {
+      "id": "course_gold_chart",
+      "title": "جلسهٔ ۱۹ هفتگی، ۲۰ سؤال روی نمودار طلا",
+      "kind": "course_lesson",
+      "status": "licensed",
+      "url": "https://poursamadi.com/trading_course/#syllabus-weekly",
+      "duration_seconds": 2820,
+      "duration_is_approximate": true,
+      "note_fa": "مدت دقیقه‌ای از سرفصل رسمی است. دسترسی رسانه از طریق لایسنس SpotPlayer است."
+    },
+    {
+      "id": "synthetic_fixture",
+      "title": "داده و منطق آزمایشی ساختگی پروژه",
+      "kind": "synthetic",
+      "status": "test_only",
+      "local_path": "../tests/fixtures/synthetic_1m.csv"
+    },
+    {
+      "id": "telegram_official",
+      "title": "کانال عمومی پورصمدی در تلگرام",
+      "kind": "page",
+      "status": "reviewed_text",
+      "url": "https://t.me/s/PoursamadiOfficial",
+      "note_fa": "جست‌وجوی عمومی واژهٔ طلا در این کانال، پستی برای آن جست‌وجو نشان نداد. ویدئوهای اصلی در یوتیوب باز شدند."
+    },
+    {
+      "id": "sp2l_transcript_export",
+      "title": "خروجی زیرنویس fa-IR برای SP2L",
+      "kind": "transcript",
+      "status": "reviewed_text",
+      "local_path": "../media/youtube-sp2l.txt",
+      "video_id": "7HEC5mO3d3U",
+      "captions_language": "fa-IR",
+      "sha256": "82e2e4f881816466bc1896a369ab8adad0ff858eb7b43988a397373c215eb578",
+      "note_fa": "فایل خروجی بومی مرورگر. شمار ردیف‌های فایل با قطعه‌بندی پنل آنلاین می‌تواند فرق کند."
+    }
+  ]
+}

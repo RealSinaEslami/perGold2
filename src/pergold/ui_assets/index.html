@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>بازار و بک‌تست طلا | perGold</title>
+  <link rel="stylesheet" href="/dashboard.css">
+  <link rel="preload" href="/Vazirmatn.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="/dashboard.js" defer></script>
+  <script src="/market-chart.js" defer></script>
+  <script src="/workspace.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <a class="brand" href="/" aria-label="صفحهٔ اصلی perGold" dir="ltr">
+        <span class="brand-mark" aria-hidden="true"></span>
+        perGold
+      </a>
+      <nav class="views" aria-label="بخش‌های داشبورد">
+        <a id="nav-live" href="/?view=live">بازار زنده</a>
+        <a id="nav-backtest" href="/?view=backtest">بک‌تست</a>
+        <a id="nav-saved" href="/?view=saved">اجراهای ذخیره‌شده</a>
+      </nav>
+      <div id="account-summary" class="account-summary" hidden>
+        <span>موجودی حساب کاغذی</span>
+        <strong id="account-balance" dir="ltr"></strong>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="headline" aria-labelledby="page-title">
+      <div>
+        <h1 id="page-title">بازار زندهٔ طلا</h1>
+        <p id="run-caption"></p>
+      </div>
+      <div class="run-field" id="saved-picker" hidden>
+        <label for="run-picker">اجرای ذخیره‌شده</label>
+        <select id="run-picker" disabled></select>
+      </div>
+    </section>
+
+    <p id="status" role="status">در حال بارگذاری داشبورد…</p>
+    <div id="workspace" hidden>
+      <div class="workspace-grid">
+        <section class="market-panel" aria-labelledby="price-title">
+          <div class="price-heading">
+            <div>
+              <h2 id="price-title" dir="ltr">GOLDUSDT <small id="price-interval">Mark · 1m</small></h2>
+              <div class="mark-readout">
+                <strong id="last-mark" dir="ltr">—</strong><small>USDT</small>
+              </div>
+            </div>
+            <div class="market-clock">
+              <span id="market-status" class="feed-state" data-state="waiting">در حال اتصال</span>
+              <span id="market-time"></span>
+              <span id="candle-countdown" dir="rtl" hidden></span>
+            </div>
+          </div>
+          <div class="chart-toolbar">
+            <fieldset id="intervals" class="intervals" aria-label="تایم‌فریم کندل">
+              <label><input type="radio" name="interval" value="1m" form="simulation-settings" checked><span>۱ دقیقه</span></label>
+              <label><input type="radio" name="interval" value="5m" form="simulation-settings"><span>۵ دقیقه</span></label>
+              <label><input type="radio" name="interval" value="15m" form="simulation-settings"><span>۱۵ دقیقه</span></label>
+            </fieldset>
+            <label class="chart-window" for="price-range">نمای نمودار
+              <select id="price-range" aria-label="نمای نمودار">
+                <option value="60" selected>۶۰ کندل</option>
+                <option value="120">۱۲۰ کندل</option>
+                <option value="240">۲۴۰ کندل</option>
+              </select>
+            </label>
+          </div>
+          <div class="market-tools">
+            <div class="market-legend" aria-label="راهنمای نمودار">
+              <span><i class="legend-entry" aria-hidden="true">▲</i> ورود</span>
+              <span><i class="legend-exit" aria-hidden="true">▼</i> خروج</span>
+              <span id="signal-legend"><i class="legend-suggestion" aria-hidden="true">◆</i> سیگنال</span>
+              <span><i class="legend-fast" aria-hidden="true"></i><bdi id="fast-label">SMA 2</bdi></span>
+              <span><i class="legend-slow" aria-hidden="true"></i><bdi id="slow-label">SMA 4</bdi></span>
+            </div>
+          </div>
+          <canvas id="price-chart" tabindex="0" aria-label="نمودار کندلی قیمت طلا با ورود و خروج. برای مرور کندل‌ها از کلیدهای جهت استفاده کنید."></canvas>
+          <div class="price-footer">
+            <p id="price-cursor">برای دیدن قیمت هر کندل، آن را روی نمودار انتخاب کن.</p>
+            <div class="chart-navigation" aria-label="مرور زمان نمودار">
+              <button id="earlier-prices" type="button" title="کندل‌های قدیمی‌تر" aria-label="کندل‌های قدیمی‌تر">قدیمی‌تر</button>
+              <button id="later-prices" type="button" title="کندل‌های جدیدتر" aria-label="کندل‌های جدیدتر">جدیدتر</button>
+              <button id="latest-prices" type="button">آخر بازه</button>
+              <button id="latest-trade" type="button" disabled>آخرین معامله</button>
+            </div>
+          </div>
+        </section>
+
+        <aside class="panel control-panel" aria-labelledby="settings-heading">
+          <div class="settings-heading">
+            <h2 id="settings-heading">تنظیمات شبیه‌سازی</h2>
+            <div class="capital-label"><span>سرمایهٔ آغاز</span><strong id="workspace-capital" dir="ltr">—</strong></div>
+          </div>
+          <form id="simulation-settings" autocomplete="off">
+            <div class="direction-field">
+              <label for="signal-direction">حالت راهبرد</label>
+              <select id="signal-direction" name="direction" aria-describedby="direction-note">
+                <option value="original">فعلی · لانگ و خروج</option>
+                <option value="inverse">معکوس · شورت و لانگ</option>
+                <option value="neural">شبکهٔ عصبی · فیلتر مدل</option>
+              </select>
+              <p id="direction-note" class="settings-status"></p>
+            </div>
+            <div class="fields">
+              <label for="stop-loss">حد ضرر <span>٪</span>
+                <input id="stop-loss" name="stop_loss" type="number" min="0.01" max="99.99" step="0.01" inputmode="decimal" required dir="ltr">
+              </label>
+              <label for="take-profit">حد سود <span>٪</span>
+                <input id="take-profit" name="take_profit" type="number" min="0.01" max="99.99" step="0.01" inputmode="decimal" required dir="ltr">
+              </label>
+              <label for="leverage">اهرم <span>×</span>
+                <input id="leverage" name="leverage" type="number" min="1" max="500" step="1" inputmode="numeric" required dir="ltr">
+              </label>
+              <label for="trade-risk">ریسک هر معامله <span>٪</span>
+                <input id="trade-risk" name="risk" type="number" min="0.01" max="100" step="0.01" inputmode="decimal" required dir="ltr">
+              </label>
+            </div>
+            <div id="history-settings" hidden>
+              <label for="history-hours">بازهٔ بک‌تست</label>
+              <select id="history-hours" name="hours"></select>
+              <button id="refresh-history" type="button">تازه‌کردن بازه تا اکنون</button>
+            </div>
+          </form>
+          <p id="settings-status" class="settings-status" role="status"></p>
+          <button id="retry-data" type="button" hidden>تلاش دوباره</button>
+          <div id="signal-panel" class="signal-panel" aria-labelledby="signal-label">
+            <div class="signal-label">
+              <h2 id="signal-label">سیگنال آزمایشی</h2>
+              <time id="signal-time"></time>
+            </div>
+            <strong id="signal-action">در انتظار دادهٔ بازار</strong>
+            <p id="signal-context"></p>
+            <p id="signal-score" class="settings-status" hidden></p>
+            <dl id="signal-levels" hidden>
+              <div><dt id="signal-entry-label">ورود</dt><dd id="signal-entry" dir="ltr"></dd></div>
+              <div><dt>حد ضرر</dt><dd id="signal-stop" dir="ltr"></dd></div>
+              <div><dt>حد سود</dt><dd id="signal-target" dir="ltr"></dd></div>
+            </dl>
+            <p id="venue-limit" hidden></p>
+          </div>
+          <div id="backtest-controls" hidden>
+            <p id="historical-leverage" class="settings-status"></p>
+            <button id="download-result" type="button" disabled>دریافت خروجی JSON</button>
+          </div>
+        </aside>
+      </div>
+    </div>
+    <div id="report" hidden>
+      <div class="results-heading">
+        <div>
+          <h2 id="results-title">نتیجهٔ شبیه‌سازی</h2>
+          <p id="results-window"></p>
+        </div>
+        <p id="results-settings"></p>
+      </div>
+      <aside class="notice" id="scenario" hidden>
+        <strong id="scenario-title"></strong>
+        <p id="scenario-note"></p>
+      </aside>
+
+      <section id="strategy-comparison" class="comparison-grid" aria-labelledby="comparison-title" hidden>
+        <h2 id="comparison-title">مقایسهٔ راهبردها</h2>
+        <article class="panel comparison-card" id="compare-original" aria-label="حالت فعلی">
+          <div><h3>فعلی</h3><span class="comparison-active" hidden>نمایش روی نمودار</span></div>
+          <strong id="compare-original-pnl" dir="ltr"></strong>
+          <p id="compare-original-detail"></p>
+        </article>
+        <article class="panel comparison-card" id="compare-inverse" aria-label="حالت معکوس">
+          <div><h3>معکوس</h3><span class="comparison-active" hidden>نمایش روی نمودار</span></div>
+          <strong id="compare-inverse-pnl" dir="ltr"></strong>
+          <p id="compare-inverse-detail"></p>
+        </article>
+        <article class="panel comparison-card" id="compare-neural" aria-label="شبکهٔ عصبی" hidden>
+          <div><h3>شبکهٔ عصبی</h3><span class="comparison-active" hidden>نمایش روی نمودار</span></div>
+          <strong id="compare-neural-pnl" dir="ltr"></strong>
+          <p id="compare-neural-detail"></p>
+        </article>
+      </section>
+
+      <section class="metric-grid" aria-label="خلاصهٔ اجرا">
+        <article class="metric">
+          <h2>ارزش پایان حساب</h2>
+          <div class="metric-value"><strong id="ending-equity" dir="ltr"></strong><small>USDT</small></div>
+        </article>
+        <article class="metric">
+          <h2>سود و زیان خالص</h2>
+          <div class="metric-value"><strong id="net-pnl" dir="ltr"></strong><small>USDT</small></div>
+        </article>
+        <article class="metric">
+          <h2>حداکثر افت سرمایه</h2>
+          <div class="metric-value"><strong id="max-drawdown" dir="ltr"></strong></div>
+        </article>
+        <article class="metric">
+          <h2>معاملات بسته</h2>
+          <div class="metric-value"><strong id="closed-trades"></strong></div>
+        </article>
+      </section>
+
+      <div class="analysis-grid">
+        <section class="panel chart-panel" aria-labelledby="chart-title">
+          <div class="panel-heading">
+            <div>
+              <h2 id="chart-title">منحنی ارزش حساب</h2>
+              <p id="chart-date"></p>
+            </div>
+            <div class="chart-readout">
+              <strong id="chart-value" dir="ltr"></strong><small>USDT</small>
+            </div>
+          </div>
+          <canvas id="equity-chart" tabindex="0" aria-label="ارزش حساب در طول اجرا. برای مرور زمان از کلیدهای جهت استفاده کنید."></canvas>
+        </section>
+
+        <section class="panel cost-panel" aria-labelledby="cost-title">
+          <h2 id="cost-title">اجزای نتیجه</h2>
+          <dl class="breakdown">
+            <div><dt>اثر حرکت قیمت</dt><dd id="price-movement" dir="ltr"></dd></div>
+            <div><dt>اسپرد و لغزش</dt><dd id="execution-cost" dir="ltr"></dd></div>
+            <div><dt>کارمزد</dt><dd id="total-fees" dir="ltr"></dd></div>
+            <div><dt>Funding خالص</dt><dd id="funding" dir="ltr"></dd></div>
+          </dl>
+          <dl class="breakdown risk-breakdown">
+            <div><dt>بزرگ‌ترین موقعیت</dt><dd id="max-notional" dir="ltr"></dd></div>
+            <div id="entry-margin-row" hidden><dt>بیشترین مارجین اولیه</dt><dd id="entry-margin" dir="ltr"></dd></div>
+            <div><dt>خروج اجباری مارجین</dt><dd id="margin-breaches"></dd></div>
+          </dl>
+          <p id="open-position" class="position-note"></p>
+        </section>
+      </div>
+
+      <section class="panel trade-panel" aria-labelledby="trade-title">
+        <div class="panel-heading trade-heading">
+          <div>
+            <h2 id="trade-title">معاملات بسته‌شده</h2>
+            <p>زمان‌ها به وقت تهران</p>
+          </div>
+          <div class="filter-field">
+            <label for="exit-filter">علت خروج</label>
+            <select id="exit-filter"></select>
+          </div>
+        </div>
+        <div class="table-wrap" tabindex="0" aria-label="جدول معاملات">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">زمان ورود</th>
+                <th scope="col">زمان خروج</th>
+                <th scope="col">جهت</th>
+                <th scope="col">مقدار</th>
+                <th scope="col">قیمت ورود</th>
+                <th scope="col">قیمت خروج</th>
+                <th scope="col">سود و زیان</th>
+                <th scope="col">علت خروج</th>
+              </tr>
+            </thead>
+            <tbody id="trade-rows"></tbody>
+          </table>
+        </div>
+        <p id="no-trades" class="empty" hidden>معامله‌ای برای این انتخاب ثبت نشده است.</p>
+        <nav class="pagination" aria-label="صفحه‌های معاملات">
+          <button type="button" id="previous-page">قبلی</button>
+          <span id="trade-count"></span>
+          <button type="button" id="next-page">بعدی</button>
+        </nav>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
